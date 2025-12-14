@@ -1,0 +1,303 @@
+:root {
+    /* Premium Color Palette */
+    --primary-color: #0d1117;
+    /* Deep Midnight Blue */
+    --secondary-color: #161b22;
+    /* Slightly Lighter Dark */
+    --accent-color: #00f2ea;
+    /* Cyber Teal */
+    --accent-glow: rgba(0, 242, 234, 0.4);
+    --text-main: #ffffff;
+    --text-muted: #8b949e;
+    --card-bg: rgba(22, 27, 34, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, rgba(13, 17, 23, 0.9) 0%, rgba(13, 17, 23, 0.7) 100%);
+    --gradient-btn: linear-gradient(90deg, #00f2ea 0%, #00a8cc 100%);
+
+    /* Spacing & Effects */
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 20px var(--accent-glow);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--primary-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    margin: 0;
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--accent-color);
+    text-decoration: none;
+}
+
+/* Navbar */
+
+header .navbar {
+    background: rgba(13, 17, 23, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 15px 0;
+    margin-bottom: 0;
+}
+
+/* Navbar Alignment Fix */
+header .navbar .navbar-flex-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    width: 100%;
+}
+
+/* Cleanup for new simplified HTML structure */
+.brand-logo h2 {
+    margin: 0;
+    font-size: 24px;
+    background: var(--gradient-btn);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links li {
+    display: inline-block;
+}
+
+/* Hide Bootstrap's pseudo-elements that break flexbox */
+header .navbar .navbar-flex-container::before,
+header .navbar .navbar-flex-container::after {
+    display: none !important;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--text-muted) !important;
+    font-size: 15px;
+    padding: 10px 15px !important;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links .active a {
+    color: var(--accent-color) !important;
+    background: transparent !important;
+    transform: translateY(-2px);
+}
+
+.btnlogout .btn {
+    background: var(--gradient-btn);
+    border: none;
+    color: #000 !important;
+    font-weight: 600;
+    border-radius: 50px;
+    padding: 8px 24px !important;
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.btnlogout .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+}
+
+/* Hero Section / Jumbotron */
+.bgImage {
+    background-image: url('../images/cs03.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 600px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bgImage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, rgba(13, 17, 23, 0.3), var(--primary-color));
+}
+
+.jumbotron {
+    background: transparent;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.jumbotron h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.jumbotron h1 strong {
+    color: var(--accent-color);
+}
+
+.jumbotron p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #cbd5e1;
+}
+
+/* Cards & Sections */
+.row section {
+    padding: 60px 0;
+}
+
+.col-md-6 {
+    margin-bottom: 30px;
+}
+
+.img-responsive {
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    border: 1px solid var(--glass-border);
+}
+
+.img-responsive:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-glow);
+}
+
+.subcontent {
+    background: var(--card-bg);
+    padding: 40px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+}
+
+.subcontent h1 {
+    font-size: 28px;
+    color: var(--text-main) !important;
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-decoration: none !important;
+}
+
+.btn-default {
+    background: transparent;
+    border: 2px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: var(--radius-sm);
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: var(--transition);
+    margin-top: 20px;
+}
+
+.btn-default:hover {
+    background: var(--accent-color);
+    color: #000;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Forms */
+.form-control {
+    background: var(--secondary-color);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 15px;
+    height: auto;
+    border-radius: var(--radius-sm);
+}
+
+.form-control:focus {
+    background: #0d1117;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(0, 242, 234, 0.1);
+}
+
+label {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+hr {
+    border-top: 1px solid var(--glass-border);
+    opacity: 0.3;
+}
+
+/* Footer */
+footer {
+    background: var(--secondary-color);
+    border-top: 1px solid var(--glass-border);
+    padding: 60px 0 20px;
+}
+
+/* Tables */
+.table {
+    background: var(--card-bg);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+.table th {
+    background: rgba(0, 242, 234, 0.1);
+    color: var(--accent-color);
+    border: none !important;
+}
+
+.table td {
+    border-top: 1px solid var(--glass-border) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.05);
+}
