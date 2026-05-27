@@ -10,10 +10,12 @@
         
         <div class="content">
             <div class="container">
-                <div class="col-md-12 text-center">
-                    <h1 class="section-title" style="margin-bottom: 50px;">
-                        Register for Your <strong style="color: var(--accent-color);">Favorite Events</strong>
-                    </h1>
+                <div class="row">
+                    <div class="col-md-12 text-center">
+                        <h1 class="section-title" style="margin-bottom: 50px;">
+                            Register for Your <strong style="color: var(--accent-color);">Favorite Events</strong>
+                        </h1>
+                    </div>
                 </div>
             </div>
 

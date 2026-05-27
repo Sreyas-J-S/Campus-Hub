@@ -8,52 +8,39 @@ $result = mysqli_query($conn,"SELECT * FROM events,event_info ef,student_coordin
 <!DOCTYPE html>
 <html>
 <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>YCET</title>
-        <title></title>
-        <?php require 'utils/styles.php'; ?><!--css links. file found in utils folder-->
-        
-    </head>
-
-    <body>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Campus Hub - View Events</title>
+    <?php require 'utils/styles.php'; ?>
+</head>
+<body>
+    <?php require 'utils/header.php'; ?>
    
-    
-        <?php require 'utils/header.php'; ?><!--header content. file found in utils folder-->
-       
-        <div class = "content"><!--body content holder-->
-            <div class = "container">
-                <div class = "col-md-12"><!--body content title holder with 12 grid columns-->
-                   
-
-            </div>
-       
-         
-            <?php
-                if (mysqli_num_rows($result) > 0) {
-
-                 $i=0;
-                while($row = mysqli_fetch_array($result)) {
-             
-                include 'events.php';  
-                
-                $i++;
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <?php
+                    if (mysqli_num_rows($result) > 0) {
+                        while($row = mysqli_fetch_array($result)) {
+                            include 'events.php';  
+                        }
+                    } else {
+                        echo '<div class="glass-card"><p class="text-warning">No events found in this category.</p></div>';
                     }
-           ?>
-<div class="container">
-            <div class="col-md-12">
-            <hr>
+                    ?>
+                </div>
             </div>
-            </div>
-        <?php }?>
-            <a class="btn btn-default" href="index.php"><span class="glyphicon glyphicon-circle-arrow-left"></span> Back</a>
             
+            <div class="row" style="margin-top: 20px; margin-bottom: 40px;">
+                <div class="col-md-12">
+                    <a class="btn btn-default" href="index.php">
+                        <span class="glyphicon glyphicon-circle-arrow-left"></span> Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        
-
-        </div><!--body content div-->
-
-     
-        <?php require 'utils/footer.php'; ?><!--footer content. file found in utils folder-->
-    </body>
-    
+    <?php require 'utils/footer.php'; ?>
+</body>
 </html>

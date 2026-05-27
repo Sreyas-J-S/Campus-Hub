@@ -1,39 +1,22 @@
-<div class="container">
-            <div class="col-md-12">
-            <hr>
-            </div>
-
-<div class="row">
-                <section>
-                    <div class="container">
-                        <div class="col-md-6">
-                             
-
-                          <img src=" <?php  echo $row['img_link'];?>" class="img-responsive">
-                        </div>
-                        <div class="subcontent col-md-6">                        
-                            <h1 style="color:#003300 ; font-size:38px ;" ><u><strong><?php echo '<td>' . $row['event_title'] . '</td>';?></strong></u></h1><!--title-->
-                            <p style="color:#003300  ;font-size:20px "><!--content-->
-                            <?php
-                            
-                           
-                            echo 'Date:' . $row['Date'] .'<br>'; 
-                            echo 'Time:' . $row['time'] .'<br>'; 
-                            echo 'Location:' . $row['location'] .'<br>'; 
-                            echo 'Student Co-ordinator:' . $row['st_name'] .'<br>'; 
-                            echo 'Staff Co-ordinator:' . $row['name'] .'<br>'; 
-                            echo 'Event Price:' . $row['event_price'].'<br>' ;
-                            echo 'Event Description:' . $row['event_description'].'<br>' ;
-                    
-                        ?>
-                            </p>
-                            
-                            <br><br>
-                        <?php echo
-                             '<a class="btn btn-default" href="registertodb.php"> <span class="glyphicon glyphicon-circle-arrow-right"></span>Register</a>'
-                            ?>
-                                                        </div><!--subcontent div-->
-                    </div><!--container div-->
-                </section>
+<div class="row" style="margin-bottom: 50px;">
+    <div class="col-md-6">
+        <img src="<?php echo htmlspecialchars($row['img_link']); ?>" class="img-responsive" alt="<?php echo htmlspecialchars($row['event_title']); ?>">
+    </div>
+    <div class="col-md-6">
+        <div class="subcontent">
+            <h1><?php echo htmlspecialchars($row['event_title']); ?></h1>
+            <p style="font-size: 16px; margin-top: 15px;">
+                <strong>Date:</strong> <?php echo htmlspecialchars($row['Date']); ?><br>
+                <strong>Time:</strong> <?php echo htmlspecialchars($row['time']); ?><br>
+                <strong>Location:</strong> <?php echo htmlspecialchars($row['location']); ?><br>
+                <strong>Student Co-ordinator:</strong> <?php echo htmlspecialchars($row['st_name']); ?><br>
+                <strong>Staff Co-ordinator:</strong> <?php echo htmlspecialchars($row['name']); ?><br>
+                <strong>Price:</strong> ₹<?php echo htmlspecialchars($row['event_price']); ?><br>
+                <strong>Description:</strong> <?php echo htmlspecialchars($row['event_description']); ?>
+            </p>
+            <a class="btn btn-default" href="registertodb.php">
+                <span class="glyphicon glyphicon-circle-arrow-right"></span> Register
+            </a>
+        </div>
+    </div>
 </div>
- </div><!--row div-->

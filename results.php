@@ -38,99 +38,112 @@
         </style>
     </head>
 
-    <body>
-        <?php require 'utils/adminHeader.php'; ?>
+<body>
+    <?php require 'utils/adminHeader.php'; ?>
 
-        <?php
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="glass-card">
+                        <h1 class="section-title">Results & Winners Allocation</h1>
+                        <p class="text-muted">Click on a participant button to assign or modify the winner name and department for that position. Once done, click "Print Winners" to download the updated list.</p>
+                        <hr>
+                        
+                        <?php
+                        // Define arrays to store results for each event
+                        $results = array(
+                            "cryptohunt" => array(),
+                            "search-it" => array(),
+                            "technical-quiz" => array(),
+                            "competitive-coding" => array(),
+                            "pubg" => array(),
+                            "counter-strike" => array(),
+                            "fashion-show" => array(),
+                            "dance" => array(),
+                            "singing-show" => array(),
+                            "svit-idol" => array(),
+                            "cooking-without-fire" => array(),
+                            "short-movie" => array()
+                        );
 
-        // Define arrays to store results for each event
-        $results = array(
-            "cryptohunt" => array(),
-            "search-it" => array(),
-            "technical-quiz" => array(),
-            "competitive-coding" => array(),
-            "pubg" => array(),
-            "counter-strike" => array(),
-            "fashion-show" => array(),
-            "dance" => array(),
-            "singing-show" => array(),
-            "svit-idol" => array(),
-            "cooking-without-fire" => array(),
-            "short-movie" => array()
-        );
+                        // Function to allocate positions for an event
+                        function allocateResults($event, $position, $participant)
+                        {
+                            global $results;
+                            $results[$event][$position] = $participant;
+                        }
 
-        // Function to allocate positions for an event
-        function allocateResults($event, $position, $participant)
-        {
-            global $results;
-            $results[$event][$position] = $participant;
-        }
+                        // Allocate results for each event
+                        allocateResults("cryptohunt", 1, "winner1");
+                        allocateResults("cryptohunt", 2, "winner2");
+                        allocateResults("cryptohunt", 3, "winner3");
 
-        // Allocate results for each event
-        // Example usage: allocateResults("event", 1, "participant_name");
-        allocateResults("cryptohunt", 1, "winner1");
-        allocateResults("cryptohunt", 2, "winner2");
-        allocateResults("cryptohunt", 3, "winner3");
+                        allocateResults("search-it", 1, "winner1");
+                        allocateResults("search-it", 2, "winner2");
+                        allocateResults("search-it", 3, "winner3");
 
-        allocateResults("search-it", 1, "winner1");
-        allocateResults("search-it", 2, "winner2");
-        allocateResults("search-it", 3, "winner3");
+                        allocateResults("technical-quiz", 1, "winner1");
+                        allocateResults("technical-quiz", 2, "winner2");
+                        allocateResults("technical-quiz", 3, "winner3");
 
-        // Continue allocating results for other events...
+                        allocateResults("competitive-coding", 1, "winner1");
+                        allocateResults("competitive-coding", 2, "winner2");
+                        allocateResults("competitive-coding", 3, "winner3");
 
-            // Allocate results for each event
-    allocateResults("technical-quiz", 1, "winner1");
-    allocateResults("technical-quiz", 2, "winner2");
-    allocateResults("technical-quiz", 3, "winner3");
+                        allocateResults("pubg", 1, "winner1");
+                        allocateResults("pubg", 2, "winner2");
+                        allocateResults("pubg", 3, "winner3");
 
-    allocateResults("competitive-coding", 1, "winner1");
-    allocateResults("competitive-coding", 2, "winner2");
-    allocateResults("competitive-coding", 3, "winner3");
+                        allocateResults("counter-strike", 1, "winner1");
+                        allocateResults("counter-strike", 2, "winner2");
+                        allocateResults("counter-strike", 3, "winner3");
 
-    allocateResults("pubg", 1, "winner1");
-    allocateResults("pubg", 2, "winner2");
-    allocateResults("pubg", 3, "winner3");
+                        allocateResults("fashion-show", 1, "winner1");
+                        allocateResults("fashion-show", 2, "winner2");
+                        allocateResults("fashion-show", 3, "winner3");
 
-    allocateResults("counter-strike", 1, "winner1");
-    allocateResults("counter-strike", 2, "winner2");
-    allocateResults("counter-strike", 3, "winner3");
+                        allocateResults("dance", 1, "winner1");
+                        allocateResults("dance", 2, "winner2");
+                        allocateResults("dance", 3, "winner3");
 
-    allocateResults("fashion-show", 1, "winner1");
-    allocateResults("fashion-show", 2, "winner2");
-    allocateResults("fashion-show", 3, "winner3");
+                        allocateResults("singing-show", 1, "winner1");
+                        allocateResults("singing-show", 2, "winner2");
+                        allocateResults("singing-show", 3, "winner3");
 
-    allocateResults("dance", 1, "winner1");
-    allocateResults("dance", 2, "winner2");
-    allocateResults("dance", 3, "winner3");
+                        allocateResults("svit-idol", 1, "winner1");
+                        allocateResults("svit-idol", 2, "winner2");
+                        allocateResults("svit-idol", 3, "winner3");
 
-    allocateResults("singing-show", 1, "winner1");
-    allocateResults("singing-show", 2, "winner2");
-    allocateResults("singing-show", 3, "winner3");
+                        allocateResults("cooking-without-fire", 1, "winner1");
+                        allocateResults("cooking-without-fire", 2, "winner2");
+                        allocateResults("cooking-without-fire", 3, "winner3");
 
-    allocateResults("svit-idol", 1, "winner1");
-    allocateResults("svit-idol", 2, "winner2");
-    allocateResults("svit-idol", 3, "winner3");
+                        allocateResults("short-movie", 1, "winner1");
+                        allocateResults("short-movie", 2, "winner2");
+                        allocateResults("short-movie", 3, "winner3");
 
-    allocateResults("cooking-without-fire", 1, "winner1");
-    allocateResults("cooking-without-fire", 2, "winner2");
-    allocateResults("cooking-without-fire", 3, "winner3");
-
-    allocateResults("short-movie", 1, "winner1");
-    allocateResults("short-movie", 2, "winner2");
-    allocateResults("short-movie", 3, "winner3");
-
-        // Print results
-        foreach ($results as $event => $participants) {
-            echo "<h3>Event: $event</h3>";
-            foreach ($participants as $position => $participant) {
-                echo "<button class='participant-btn' data-event='$event' data-position='$position'>$participant</button>";
-            }
-            echo "<br><br>";
-        }
-
-        ?>
-
-        <button class="print-btn">Print Winners</button>
+                        // Print results
+                        foreach ($results as $event => $participants) {
+                            echo '<div style="margin-bottom: 25px;">';
+                            echo '<h3 style="text-transform: capitalize; color: var(--accent-color); margin-bottom: 10px;">' . str_replace('-', ' ', $event) . '</h3>';
+                            echo '<div style="display: flex; gap: 10px; flex-wrap: wrap;">';
+                            foreach ($participants as $position => $participant) {
+                                echo "<button class='participant-btn' data-event='$event' data-position='$position'><span class='glyphicon glyphicon-user'></span> Pos $position: $participant</button>";
+                            }
+                            echo '</div>';
+                            echo '</div>';
+                        }
+                        ?>
+                        
+                        <div class="text-center">
+                            <button class="print-btn"><span class="glyphicon glyphicon-download-alt"></span> Print Winners</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
         
         <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -206,9 +219,6 @@
         });
     });
 </script>
-
-                 
-              
-                    
-    </body>
-    </html>
+    <?php require 'utils/footer.php'; ?>
+</body>
+</html>

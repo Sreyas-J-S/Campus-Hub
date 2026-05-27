@@ -1,50 +1,34 @@
-<head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>YCET</title>
-    <style>
-.bgImage 
-{
-    background-image: url(images/cs03.jpg);
-    background-size: cover;
-    background-position: center center;
-    height: 500px;
-    margin-bottom: 25px;
-}
-</style>
-</head>
-
-        <?php require 'utils/styles.php'; ?><!--css links. file found in utils folder-->
-
-
-<header class="bgImage" > 
-    <nav class="navbar" >
-        <div class="container">
-            <div class="navbar-header"><!--website name/title-->
-             
-                <a class = "navbar-brand">
-                <h2><strong> YCET </strong></h2>  
-                </a> 
+<?php
+$current_page = basename($_SERVER['PHP_SELF']);
+$show_hero = ($current_page == 'adminPage.php');
+?>
+<header class="<?php echo $show_hero ? 'bgImage' : 'nav-only'; ?>"> 
+    <nav class="navbar">
+        <div class="container navbar-flex-container">
+            <div class="brand-logo">
+                <a href="adminPage.php">
+                   <h2>CAMPUS HUB <span style="font-size: 14px; font-weight: 400; vertical-align: middle; color: var(--text-muted);">Admin</span></h2>
+                </a>
             </div>
-            <ul class="nav navbar-nav navbar-right"><!--navigation-->
-            <li><a href = "adminPage.php"><strong>Home</strong></a></li>
-       <!--     <li><a href = "Stu_details.php"><strong>Student Details</strong></a></li> -->   
-                    <li><a href = "Stu_cordinator.php"><strong>Student Co-ordinator</strong></a></li>
-                    <li><a href = "Staff_cordinator.php"><strong>Staff-Co-ordinator</strong></a></li>
-                    <li><a href = "certificate/certificate.php"><strong>Certificates</strong></a></li>
-                    <li><a href = "results.php"><strong>Results</strong></a></li>
-                    <li class="btnlogout"><a class = "btn btn-default navbar-btn" href = "index.php">Logout <span class = "glyphicon glyphicon-log-out"></span></a></li>            
-        
+            <ul class="nav-links">
+                <li class="<?php echo ($current_page == 'adminPage.php') ? 'active' : ''; ?>"><a href="adminPage.php">Home</a></li>
+                <li class="<?php echo ($current_page == 'Stu_cordinator.php' || $current_page == 'updateStudent.php') ? 'active' : ''; ?>"><a href="Stu_cordinator.php">Student Co-ordinator</a></li>
+                <li class="<?php echo ($current_page == 'Staff_cordinator.php' || $current_page == 'updateStaff.php') ? 'active' : ''; ?>"><a href="Staff_cordinator.php">Staff Co-ordinator</a></li>
+                <li class="<?php echo ($current_page == 'certificate.php') ? 'active' : ''; ?>"><a href="certificate/certificate.php">Certificates</a></li>
+                <li class="<?php echo ($current_page == 'results.php') ? 'active' : ''; ?>"><a href="results.php">Results</a></li>
+                <li class="btnlogout"><a class="btn" href="index.php">Logout <span class="glyphicon glyphicon-log-out"></span></a></li>
             </ul>
-        </div><!--container div-->
+        </div>
     </nav>
-    <div class = "col-md-12">
-        <div class = "container">
-            <div class = "jumbotron"><!--jumbotron-->
-                <h1><strong>Explore<br>Your Favorite Event</h1></strong><!--jumbotron heading-->
-                <div class="browse d-md-flex col-md-14" >
-                <div class="row">
-                  
+    <?php if ($show_hero): ?>
+    <div class="col-md-12">
+        <div class="container">
+            <div class="jumbotron">
+                <h1><strong>Admin Control</strong><br>Manage Events & Staff</h1>
+                <p>Add new events, allocate student & staff coordinators, and generate certificates.</p>
+                <br>
             </div>
         </div>
     </div>
+    <?php endif; ?>
 </header>

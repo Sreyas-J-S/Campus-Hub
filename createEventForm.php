@@ -9,57 +9,92 @@
     </head>
     <body>
     <?php require 'utils/adminHeader.php'; ?>
-  <form method="POST">
-  
-  <div class="w3-container"> 
-  
-  <div class ="content"><!--body content holder-->
-            <div class = "container">
-                <div class ="col-md-6 col-md-offset-3">
-                <label>Event No:</label><br>
-    <input type="number" name="event_id" required class="form-control"><br><br>
     
-    <label>Event Name:</label><br>
-    <input type="text" name="event_title" required class="form-control"><br><br>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="glass-card">
+                        <h2 class="text-center" style="margin-bottom: 30px;">Create Event</h2>
+                        <hr>
+                        <form method="POST">
+                            <div class="form-group">
+                                <label>Event No / ID:</label>
+                                <input type="number" name="event_id" required class="form-control" placeholder="Unique Numeric ID">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>Event Name:</label>
+                                <input type="text" name="event_title" required class="form-control" placeholder="e.g. Codeathon">
+                            </div>
 
-    <label>Event Description:</label><br>
-    <textarea  type="text" name="event_description"  required class="form-control"  rows="15" cols="71"></textarea><br><br>
+                            <div class="form-group">
+                                <label>Event Description:</label>
+                                <textarea name="event_description" required class="form-control" rows="6" placeholder="Describe the event rules, guidelines..."></textarea>
+                            </div>
 
-    <label>Event Price:</label><br>
-    <input type="number" name="event_price" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Event Price (₹):</label>
+                                <input type="number" name="event_price" required class="form-control" placeholder="Registration Fee in INR">
+                            </div>
 
-    <label>Upload Path to Image:</label><br>
-    <input type="text" name="img_link" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Upload Path to Image:</label>
+                                <input type="text" name="img_link" required class="form-control" placeholder="e.g. images/coding.jpg">
+                            </div>
 
-    <label>Type No:
-     <br> 1. Technical events
-     <br> 2. Gaming events
-     <br> 3. on-stage events
-     <br> 4. off-stage events </label></br>
-    <input type="number" name="type_id" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Event Category / Type ID:</label>
+                                <select name="type_id" required class="form-control">
+                                    <option value="1">1 - Technical events</option>
+                                    <option value="2">2 - Gaming events</option>
+                                    <option value="3">3 - On-stage events</option>
+                                    <option value="4">4 - Off-stage events</option>
+                                </select>
+                            </div>
 
-    <label>Event Date</label><br>
-    <input type="date" name="Date" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Event Date:</label>
+                                <input type="date" name="Date" required class="form-control">
+                            </div>
 
-     <label>Event Time</label><br>
-    <input type="text" name="time" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Event Time:</label>
+                                <input type="text" name="time" required class="form-control" placeholder="e.g. 10:00 AM">
+                            </div>
 
-    <label>Event Location</label><br>
-    <input type="text" name="location" required class="form-control"><br><br>
-    <label>Staff co-ordinator name</label><br>
-    <input type="text" name="sname" required class="form-control"><br><br>
-    <label>Student co-ordinator name</label><br>
-    <input type="text" name="st_name" required class="form-control"><br><br>
+                            <div class="form-group">
+                                <label>Event Location:</label>
+                                <input type="text" name="location" required class="form-control" placeholder="e.g. Lab 3, Seminar Hall">
+                            </div>
 
-    <button type="submit" name="update" class = "btn btn-default pull-right">Create Event <span class="glyphicon glyphicon-send"></span></button>
+                            <div class="form-group">
+                                <label>Staff Co-ordinator Name:</label>
+                                <input type="text" name="sname" required class="form-control" placeholder="Coordinator Name">
+                            </div>
 
-    <a class="btn btn-default navbar-btn" href = "adminPage.php"><span class="glyphicon glyphicon-circle-arrow-left"></span> Back</a>
+                            <div class="form-group">
+                                <label>Student Co-ordinator Name:</label>
+                                <input type="text" name="st_name" required class="form-control" placeholder="Coordinator Name">
+                            </div>
 
-  
-  </div></div></div>
-  </form>
-    
-    </body>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+                                <a class="btn btn-default" href="adminPage.php">
+                                    <span class="glyphicon glyphicon-circle-arrow-left"></span> Back
+                                </a>
+                                <button type="submit" name="update" class="btn btn-default">
+                                    Create Event <span class="glyphicon glyphicon-send"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <?php require 'utils/footer.php'; ?>
+</body>
 </html>
 
 <?php

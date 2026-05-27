@@ -1,44 +1,56 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>YCET</title>
-    <?php require 'utils/styles.php'; ?><!--css links. file found in utils folder-->
+    <title>Campus Hub - Event Registration</title>
+    <?php require 'utils/styles.php'; ?>
 </head>
 <body>
     <?php require 'utils/header.php'; ?>
-    <div class ="content"><!--body content holder-->
-        <div class = "container">
-            <div class ="col-md-6 col-md-offset-3">
-                <form method="POST">
-                    <label>Register No:</label><br>
-                    <input type="text" name="usn" class="form-control" required><br><br>
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="glass-card">
+                        <h2 class="text-center" style="margin-bottom: 30px;">Event Registration</h2>
+                        <form method="POST">
+                            <div class="form-group">
+                                <label>Register No / USN:</label>
+                                <input type="text" name="usn" class="form-control" placeholder="10-digit Registration Number" required>
+                            </div>
 
-                    <!-- Include a select dropdown for selecting event -->
-                    <label>Select Event:</label><br>
-                    <select name="event_id" class="form-control" required>
-                        <option value="1">Event 1 - CryptoHunt</option>
-                        <option value="2">Event 2 - Search-it</option>
-                        <option value="3">Event 3 - Technical Quiz</option>
-                        <option value="4">Event 4 - Competitive coding</option>
-                        <option value="5">Event 5 - Pubg</option>
-                        <option value="6">Event 6 - Counter-strike</option>
-                        <option value="7">Event 7 - Fashion-show</option>
-                        <option value="8">Event 8 - Dance</option>
-                        <option value="9">Event 9 - Singing</option>
-                        <option value="10">Event 10 - Svit-Idol</option>
-                        <option value="11">Event 11 - Cooking without fire</option>
-                        <option value="12">Event 12 - Short-Movie</option>  
+                            <div class="form-group">
+                                <label>Select Event:</label>
+                                <select name="event_id" class="form-control" required>
+                                    <option value="1">Event 1 - CryptoHunt</option>
+                                    <option value="2">Event 2 - Search-it</option>
+                                    <option value="3">Event 3 - Technical Quiz</option>
+                                    <option value="4">Event 4 - Competitive coding</option>
+                                    <option value="5">Event 5 - Pubg</option>
+                                    <option value="6">Event 6 - Counter-strike</option>
+                                    <option value="7">Event 7 - Fashion-show</option>
+                                    <option value="8">Event 8 - Dance</option>
+                                    <option value="9">Event 9 - Singing</option>
+                                    <option value="10">Event 10 - Svit-Idol</option>
+                                    <option value="11">Event 11 - Cooking without fire</option>
+                                    <option value="12">Event 12 - Short-Movie</option>  
+                                </select>
+                            </div>
 
-                        <!-- Add more options for other events -->
-                    </select><br><br>
-
-                    <button type="submit" name="register">Register for Event</button><br><br>
-                    <a href="usn.php"><u>Already registered ?</u></a>
-                </form>
+                            <div class="text-center">
+                                <button type="submit" name="register" class="btn btn-default" style="width: 100%; margin-top: 15px;">Register for Event</button>
+                            </div>
+                            <br>
+                            <div class="text-center">
+                                <a href="usn.php">Already registered? Check status here</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+    <?php require 'utils/footer.php'; ?>
 </body>
 </html>
 

@@ -1,38 +1,39 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-        <title>YCET</title>
-        <?php require 'utils/styles.php'; ?><!--css links. file found in utils folder-->
-        <head>
-    <body>
-        <?php require 'utils/header.php'; ?><!--header content. file found in utils folder-->
-        <div class = "content"><!--body content holder-->
-            <div class = "container">
-                <div class = "col-md-12"><!--body content title holder with 12 grid columns-->
-                    <h1 style="color:#003300 ; font-size:38px ;"><strong>Contact Us</strong></h1><!--body content title-->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Campus Hub - Contact Us</title>
+    <?php require 'utils/styles.php'; ?>
+</head>
+<body>
+    <?php require 'utils/header.php'; ?>
+    
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                    <div class="glass-card contacts">
+                        <h1 class="section-title"><span class="glyphicon glyphicon-envelope"></span> Contact Us</h1>
+                        <hr>
+                        <h3>College Office</h3>
+                        <br>
+                        <h4>
+                            <span class="glyphicon glyphicon-globe"></span> 
+                            <strong>Website:</strong> 
+                            <a href="http://ycet.ac.in/" target="_blank">ycet.ac.in</a>
+                        </h4>
+                        <h4>
+                            <span class="glyphicon glyphicon-phone"></span> 
+                            <strong>Mobile:</strong> 0474-2724305
+                        </h4>
+                        <br>
+                        <p>For any queries regarding events, registrations, or certification, please reach out to the college office or your respective department coordinators.</p>
+                    </div>
                 </div>
             </div>
-			
-            <div class="container">
-            <div class="col-md-12">
-            <hr>
-            </div>
-            </div>
-            
-            <div class="container">
-                <div class="col-md-6 contacts">
-                    <h1 style="color:#000080 ; font-size:42px ; font-style:bold "><span class="glyphicon glyphicon-user"></span> College office </h1>
-                    <p>
-                      <h4><span class="glyphicon glyphicon-envelope"></span><strong> Email:<a href= "http://ycet.ac.in/"> ycet.ac.in </a> <br></h4>
-                      <h4>   <span class="glyphicon glyphicon-phone"></span><strong> Mobile: 0474-2724305 </h4>
-                    </p>
-                </div>
-                
-            </div>
-			
-            
-        </div><!--body content div-->
-        <?php require 'utils/footer.php'; ?><!--footer content. file found in utils folder-->
-    </body>
+        </div>
+    </div>
+    
+    <?php require 'utils/footer.php'; ?>
+</body>
 </html>

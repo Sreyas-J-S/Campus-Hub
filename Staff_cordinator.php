@@ -13,44 +13,51 @@ $result = mysqli_query($conn,"SELECT * FROM staff_coordinator s ,events e where 
         
     </head>
 
-<body><?php include 'utils/adminHeader.php'?>
-<div class = "content">
-<div class = "container">
-<h1>Staff Co-ordinator details</h1>
-<?php
-if (mysqli_num_rows($result) > 0) {
-?>
- <table class="table table-hover" >
-  
-  <tr>
-    <th>Name</th>
-    <th>Phone</th>
-    <th>Event</th>
-    <th></th>
-  </tr>
-<?php
-$i=0;
-while($row = mysqli_fetch_array($result)) {
-?>
-<tr>
-    <td><?php echo $row["name"]; ?></td>
-    <td><?php echo $row["phone"]; ?></td>
-    <td><?php echo $row["event_title"]; ?></td>
-    <td> <?php echo '<a  href="updateStaff.php?id='.$row['event_id'].'" class = "btn btn-default"> Update</a>'?></td>
-   
-</tr>
-<?php
-$i++;
-}
-?>
-</table>
- <?php
-}
-else{
-    echo "No result found";
-}
-?>
-</div>
-</div>
- </body>
+<body>
+    <?php include 'utils/adminHeader.php'; ?>
+    
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-10 col-md-offset-1">
+                    <div class="glass-card">
+                        <h1 class="section-title">Staff Co-ordinator Details</h1>
+                        <hr>
+                        
+                        <?php if (mysqli_num_rows($result) > 0) { ?>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Event Name</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    while($row = mysqli_fetch_array($result)) {
+                                        echo '<tr>';
+                                        echo '<td>' . htmlspecialchars($row["name"]) . '</td>';
+                                        echo '<td>' . htmlspecialchars($row["phone"] ? $row["phone"] : "N/A") . '</td>';
+                                        echo '<td>' . htmlspecialchars($row["event_title"]) . '</td>';
+                                        echo '<td><a href="updateStaff.php?id='.$row['event_id'].'" class="btn btn-default btn-xs"><span class="glyphicon glyphicon-edit"></span> Update</a></td>';
+                                        echo '</tr>';
+                                    }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                        <?php } else { ?>
+                        <p class="text-warning">No coordinators found.</p>
+                        <?php } ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <?php require 'utils/footer.php'; ?>
+</body>
 </html>

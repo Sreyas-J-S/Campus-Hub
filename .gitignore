@@ -1,0 +1,4 @@
+certificate/generated-certificates/*.pdf
+certificate/generated-certificates/*.jpg
+certificate/test_cert.pdf
+certificate/test_cert.png

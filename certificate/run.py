@@ -1,30 +1,20 @@
+import subprocess
 import os
-import cv2
-
-def delete_old_data():
-    for i in os.listdir("generated-certificates/"):
-        os.remove("generated-certificates/{}".format(i))
-
-def cleanup_data(file_path):
-    list_of_names = []
-    with open(file_path) as f:
-        for line in f:
-            list_of_names.append(line.strip())
-    return list_of_names
-
-def generate_certificates(names):
-    for index, name in enumerate(names):
-        certificate_template_image = cv2.imread("certificate-template.jpg")
-        cv2.putText(certificate_template_image, name, (815,1500), cv2.FONT_HERSHEY_SIMPLEX, 5, (0, 0, 250), 5, cv2.LINE_AA)
-        cv2.imwrite("generated-certificates/{}.jpg".format(name), certificate_template_image)
-        print("Processing {} / {}".format(index + 1, len(names)))
+import sys
 
 def main(file_path):
-    delete_old_data()
-    names = cleanup_data(file_path)
-    generate_certificates(names)
+    # Locate the run.php script
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    php_script = os.path.join(script_dir, "run.php")
+    
+    print("Delegating to PHP Vector PDF Generator...")
+    # Invoke the PHP script
+    result = subprocess.run(["php", php_script, file_path])
+    sys.exit(result.returncode)
 
 if __name__ == '__main__':
-    import sys
+    if len(sys.argv) < 2:
+        print("Usage: python3 run.py <names_file.txt>")
+        sys.exit(1)
     file_path = sys.argv[1]
     main(file_path)

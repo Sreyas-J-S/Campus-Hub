@@ -1,43 +1,66 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<!DOCTYPE html>
 <html>
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>YCET</title>
-    <?php require 'utils/styles.php'; ?><!--css links. file found in utils folder-->
+    <title>Campus Hub - Register</title>
+    <?php require 'utils/styles.php'; ?>
 </head>
 <body>
 <?php require 'utils/header.php'; ?>
-<div class ="content"><!--body content holder-->
-    <div class = "container">
-        <div class ="col-md-6 col-md-offset-3">
-            <form method="POST">
-                <label>Register No:</label><br>
-                <input type="text" name="usn" class="form-control" required><br><br>
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="glass-card">
+                    <h2 class="text-center" style="margin-bottom: 30px;">Participant Registration</h2>
+                    <form method="POST">
+                        <div class="form-group">
+                            <label>Register No / USN:</label>
+                            <input type="text" name="usn" class="form-control" placeholder="10-digit Registration Number" required>
+                        </div>
 
-                <label>Student Name:</label><br>
-                <input type="text" name="name" class="form-control" required><br><br>
-                
-          <!--      <label>Password:</label><br>
-                 <input type="text" name="reg_password" class="form-control" required><br><br> -->
+                        <div class="form-group">
+                            <label>Student Name:</label>
+                            <input type="text" name="name" class="form-control" placeholder="Your Full Name" required>
+                        </div>
 
-                <label>Branch:</label><br>
-                <input type="text" name="branch" class="form-control" required><br><br>
+                        <div class="form-group">
+                            <label>Branch:</label>
+                            <input type="text" name="branch" class="form-control" placeholder="e.g. CSE, ECE" required>
+                        </div>
 
-                <label>Semester:</label><br>
-                <input type="text" name="sem" class="form-control" required><br><br>
+                        <div class="form-group">
+                            <label>Semester:</label>
+                            <input type="text" name="sem" class="form-control" placeholder="e.g. 5, 6" required>
+                        </div>
 
-                <label>Email:</label><br>
-                <input type="text" name="email"  class="form-control" required ><br><br>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="text" name="email" class="form-control" placeholder="example@gmail.com" required>
+                        </div>
 
-                <label>Phone:</label><br>
-                <input type="text" name="phone"  class="form-control" required><br><br>
+                        <div class="form-group">
+                            <label>Phone:</label>
+                            <input type="text" name="phone" class="form-control" placeholder="10-digit Mobile Number" required>
+                        </div>
 
-                <label>College:</label><br>
-                <input type="text" name="college"  class="form-control" required><br><br>
+                        <div class="form-group">
+                            <label>College:</label>
+                            <input type="text" name="college" class="form-control" placeholder="College Name" required>
+                        </div>
+                        
+                        <input type="hidden" name="reg_password" value="">
 
-                <button type="submit" name="update" required>Submit</button><br><br>
-                <a href="usn.php" ><u>Already registered ?</u></a>
-            </form>
+                        <div class="text-center">
+                            <button type="submit" name="update" class="btn btn-default" style="width: 100%; margin-top: 15px;">Submit</button>
+                        </div>
+                        <br>
+                        <div class="text-center">
+                            <a href="usn.php">Already registered? Check status here</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
         </div>
     </div>
 </div>
